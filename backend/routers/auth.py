@@ -80,16 +80,9 @@ async def login(user: UserLogin, db: Session = Depends(get_db)):
             "token_type": "bearer",
             "username": db_user.username,
         }
-    except HTTPException:
-        raise
     except IntegrityError:
         db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Database error occurred",
-        )
-    except Exception:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="An error occurred during login",
         )
