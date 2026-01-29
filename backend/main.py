@@ -25,7 +25,8 @@ if __name__ == "__main__":
     port = int(os.getenv("PORT", "8000"))
     uvicorn.run(app, host=host, port=port)
 
-from backend.routers import auth, websocket
+from backend.routers import auth, websocket, messages
 
 app.include_router(auth.router)
 app.include_router(websocket.router)
+app.include_router(messages.router)
