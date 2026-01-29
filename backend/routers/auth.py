@@ -88,28 +88,6 @@ async def login(user: UserLogin, db: Session = Depends(get_db)):
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Database error occurred",
         )
-
-        if not verify_password(user.password, db_user.hashed_password):
-            raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Incorrect username or password",
-            )
-
-        access_token = create_access_token(
-            data={"sub": db_user.username, "user_id": db_user.id}
-        )
-        return {
-            "access_token": access_token,
-            "token_type": "bearer",
-            "username": db_user.username,
-        }
-
-    except IntegrityError:
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Database error occurred",
-        )
     except Exception:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
